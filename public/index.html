@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Inventory Manager — Gestión de Inventario</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script type="module" src="/js/main.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+
+  <header class="app-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">IM</div>
+        <div>
+          <h1 class="brand-title">Inventory Manager</h1>
+          <p class="brand-subtitle">Gestión sencilla de productos, categorías y proveedores</p>
+        </div>
+      </div>
+      <div class="header-status" id="api-status" aria-live="polite">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span class="status-text">Conectando...</span>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <section class="summary-grid" aria-label="Resumen del inventario">
+      <article class="summary-card">
+        <span class="summary-label">Productos</span>
+        <strong class="summary-value" id="stat-products">—</strong>
+      </article>
+      <article class="summary-card summary-card--warning">
+        <span class="summary-label">Stock bajo o agotado</span>
+        <strong class="summary-value" id="stat-low-stock">—</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Categorías</span>
+        <strong class="summary-value" id="stat-categories">—</strong>
+      </article>
+      <article class="summary-card">
+        <span class="summary-label">Proveedores</span>
+        <strong class="summary-value" id="stat-suppliers">—</strong>
+      </article>
+    </section>
+
+    <div id="alerts-container" class="alerts-container" aria-live="polite" aria-atomic="false"></div>
+
+    <nav class="tabs-nav" aria-label="Secciones de gestión">
+      <div class="tablist" role="tablist">
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-products"
+          role="tab"
+          aria-selected="true"
+          aria-controls="panel-products"
+          data-tab="products"
+        >
+          Productos
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-categories"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-categories"
+          tabindex="-1"
+          data-tab="categories"
+        >
+          Categorías
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          id="tab-suppliers"
+          role="tab"
+          aria-selected="false"
+          aria-controls="panel-suppliers"
+          tabindex="-1"
+          data-tab="suppliers"
+        >
+          Proveedores
+        </button>
+      </div>
+    </nav>
+
+    <!-- PANEL: PRODUCTOS -->
+    <section
+      id="panel-products"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="tab-products"
+    >
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Catálogo de productos</h2>
+          <p class="panel-meta" id="products-count-label">Cargando productos...</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-new-product">
+          + Nuevo producto
+        </button>
+      </div>
+
+      <form id="products-filter-form" class="toolbar toolbar--products" aria-label="Filtros de productos">
+        <div class="field field--grow">
+          <label for="filter-product-search">Buscar</label>
+          <input
+            type="search"
+            id="filter-product-search"
+            name="search"
+            placeholder="Nombre o SKU..."
+            maxlength="100"
+            autocomplete="off"
+          >
+        </div>
+        <div class="field">
+          <label for="filter-product-category">Categoría</label>
+          <select id="filter-product-category" name="category_id">
+            <option value="">Todas las categorías</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="filter-product-supplier">Proveedor</label>
+          <select id="filter-product-supplier" name="supplier_id">
+            <option value="">Todos los proveedores</option>
+          </select>
+        </div>
+        <div class="toolbar-actions">
+          <button type="submit" class="btn btn-secondary">Filtrar</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear-product-filters">Limpiar</button>
+        </div>
+      </form>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">SKU</th>
+              <th scope="col">Producto</th>
+              <th scope="col">Categoría</th>
+              <th scope="col">Proveedor</th>
+              <th scope="col" class="col-numeric">Precio</th>
+              <th scope="col" class="col-numeric">Stock</th>
+              <th scope="col" class="col-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="products-tbody">
+            <tr class="table-state-row">
+              <td colspan="7">Cargando productos...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PANEL: CATEGORÍAS -->
+    <section
+      id="panel-categories"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="tab-categories"
+      hidden
+    >
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Categorías</h2>
+          <p class="panel-meta" id="categories-count-label">Cargando categorías...</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-new-category">
+          + Nueva categoría
+        </button>
+      </div>
+
+      <form id="categories-filter-form" class="toolbar" aria-label="Buscar categorías">
+        <div class="field field--grow">
+          <label for="filter-category-search">Buscar categoría</label>
+          <input
+            type="search"
+            id="filter-category-search"
+            name="search"
+            placeholder="Nombre o descripción..."
+            maxlength="100"
+            autocomplete="off"
+          >
+        </div>
+        <div class="toolbar-actions">
+          <button type="submit" class="btn btn-secondary">Buscar</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear-category-filters">Limpiar</button>
+        </div>
+      </form>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Descripción</th>
+              <th scope="col" class="col-numeric">Productos</th>
+              <th scope="col" class="col-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="categories-tbody">
+            <tr class="table-state-row">
+              <td colspan="4">Cargando categorías...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- PANEL: PROVEEDORES -->
+    <section
+      id="panel-suppliers"
+      class="panel"
+      role="tabpanel"
+      aria-labelledby="tab-suppliers"
+      hidden
+    >
+      <div class="panel-header">
+        <div>
+          <h2 class="panel-title">Proveedores</h2>
+          <p class="panel-meta" id="suppliers-count-label">Cargando proveedores...</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="btn-new-supplier">
+          + Nuevo proveedor
+        </button>
+      </div>
+
+      <form id="suppliers-filter-form" class="toolbar" aria-label="Buscar proveedores">
+        <div class="field field--grow">
+          <label for="filter-supplier-search">Buscar proveedor</label>
+          <input
+            type="search"
+            id="filter-supplier-search"
+            name="search"
+            placeholder="Nombre o correo electrónico..."
+            maxlength="100"
+            autocomplete="off"
+          >
+        </div>
+        <div class="toolbar-actions">
+          <button type="submit" class="btn btn-secondary">Buscar</button>
+          <button type="button" class="btn btn-ghost" id="btn-clear-supplier-filters">Limpiar</button>
+        </div>
+      </form>
+
+      <div class="table-wrapper">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th scope="col">Nombre</th>
+              <th scope="col">Email</th>
+              <th scope="col">Teléfono</th>
+              <th scope="col">Dirección</th>
+              <th scope="col" class="col-numeric">Productos</th>
+              <th scope="col" class="col-actions">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="suppliers-tbody">
+            <tr class="table-state-row">
+              <td colspan="6">Cargando proveedores...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <!-- DIALOG: PRODUCTO -->
+  <dialog id="product-dialog" class="modal" aria-labelledby="product-dialog-title">
+    <form id="product-form" class="modal-card" novalidate>
+      <div class="modal-header">
+        <h3 id="product-dialog-title">Nuevo producto</h3>
+        <button type="button" class="btn-icon" data-close-dialog aria-label="Cerrar formulario">×</button>
+      </div>
+      <div class="modal-body form-grid">
+        <div class="field">
+          <label for="product-sku">SKU <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="product-sku"
+            name="sku"
+            required
+            minlength="2"
+            maxlength="50"
+            pattern="[A-Za-z0-9][A-Za-z0-9._\-]*"
+            placeholder="Ej. ELEC-MON-27"
+            autocomplete="off"
+            aria-describedby="product-sku-error"
+          >
+          <span class="field-error" id="product-sku-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="product-name">Nombre <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="product-name"
+            name="name"
+            required
+            maxlength="150"
+            placeholder="Nombre del producto"
+            autocomplete="off"
+            aria-describedby="product-name-error"
+          >
+          <span class="field-error" id="product-name-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="product-price">Precio (€) <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            type="number"
+            id="product-price"
+            name="price"
+            required
+            min="0"
+            max="999999999.99"
+            step="0.01"
+            inputmode="decimal"
+            placeholder="0.00"
+            aria-describedby="product-price-error"
+          >
+          <span class="field-error" id="product-price-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="product-stock">Stock (unidades) <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            type="number"
+            id="product-stock"
+            name="stock"
+            required
+            min="0"
+            max="2147483647"
+            step="1"
+            inputmode="numeric"
+            placeholder="0"
+            aria-describedby="product-stock-error"
+          >
+          <span class="field-error" id="product-stock-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="product-category">Categoría <span class="required-mark" aria-hidden="true">*</span></label>
+          <select
+            id="product-category"
+            name="category_id"
+            required
+            aria-describedby="product-category_id-error"
+          >
+            <option value="">Selecciona una categoría</option>
+          </select>
+          <span class="field-error" id="product-category_id-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="product-supplier">Proveedor <span class="required-mark" aria-hidden="true">*</span></label>
+          <select
+            id="product-supplier"
+            name="supplier_id"
+            required
+            aria-describedby="product-supplier_id-error"
+          >
+            <option value="">Selecciona un proveedor</option>
+          </select>
+          <span class="field-error" id="product-supplier_id-error" role="alert"></span>
+        </div>
+
+        <div class="field field--full">
+          <label for="product-description">Descripción</label>
+          <textarea
+            id="product-description"
+            name="description"
+            rows="3"
+            maxlength="1000"
+            placeholder="Características o notas opcionales..."
+            aria-describedby="product-description-error"
+          ></textarea>
+          <span class="field-error" id="product-description-error" role="alert"></span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-dialog>Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="product-submit-btn">Crear producto</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIALOG: CATEGORÍA -->
+  <dialog id="category-dialog" class="modal" aria-labelledby="category-dialog-title">
+    <form id="category-form" class="modal-card" novalidate>
+      <div class="modal-header">
+        <h3 id="category-dialog-title">Nueva categoría</h3>
+        <button type="button" class="btn-icon" data-close-dialog aria-label="Cerrar formulario">×</button>
+      </div>
+      <div class="modal-body form-grid form-grid--single">
+        <div class="field">
+          <label for="category-name">Nombre <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="category-name"
+            name="name"
+            required
+            maxlength="100"
+            placeholder="Ej. Electrónica"
+            autocomplete="off"
+            aria-describedby="category-name-error"
+          >
+          <span class="field-error" id="category-name-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="category-description">Descripción</label>
+          <textarea
+            id="category-description"
+            name="description"
+            rows="3"
+            maxlength="500"
+            placeholder="Descripción breve de la categoría..."
+            aria-describedby="category-description-error"
+          ></textarea>
+          <span class="field-error" id="category-description-error" role="alert"></span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-dialog>Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="category-submit-btn">Crear categoría</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIALOG: PROVEEDOR -->
+  <dialog id="supplier-dialog" class="modal" aria-labelledby="supplier-dialog-title">
+    <form id="supplier-form" class="modal-card" novalidate>
+      <div class="modal-header">
+        <h3 id="supplier-dialog-title">Nuevo proveedor</h3>
+        <button type="button" class="btn-icon" data-close-dialog aria-label="Cerrar formulario">×</button>
+      </div>
+      <div class="modal-body form-grid">
+        <div class="field">
+          <label for="supplier-name">Nombre <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            type="text"
+            id="supplier-name"
+            name="name"
+            required
+            maxlength="120"
+            placeholder="Razón social o nombre"
+            autocomplete="organization"
+            aria-describedby="supplier-name-error"
+          >
+          <span class="field-error" id="supplier-name-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="supplier-email">Correo electrónico <span class="required-mark" aria-hidden="true">*</span></label>
+          <input
+            type="email"
+            id="supplier-email"
+            name="email"
+            required
+            maxlength="150"
+            placeholder="contacto@proveedor.com"
+            autocomplete="email"
+            aria-describedby="supplier-email-error"
+          >
+          <span class="field-error" id="supplier-email-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="supplier-phone">Teléfono</label>
+          <input
+            type="tel"
+            id="supplier-phone"
+            name="phone"
+            maxlength="30"
+            placeholder="+34 900 000 000"
+            autocomplete="tel"
+            aria-describedby="supplier-phone-error"
+          >
+          <span class="field-error" id="supplier-phone-error" role="alert"></span>
+        </div>
+
+        <div class="field">
+          <label for="supplier-address">Dirección</label>
+          <input
+            type="text"
+            id="supplier-address"
+            name="address"
+            maxlength="250"
+            placeholder="Calle, número, ciudad"
+            autocomplete="street-address"
+            aria-describedby="supplier-address-error"
+          >
+          <span class="field-error" id="supplier-address-error" role="alert"></span>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" data-close-dialog>Cancelar</button>
+        <button type="submit" class="btn btn-primary" id="supplier-submit-btn">Crear proveedor</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- DIALOG: CONFIRMACIÓN DE BORRADO -->
+  <dialog id="confirm-dialog" class="modal modal--sm" aria-labelledby="confirm-dialog-title" aria-describedby="confirm-dialog-message">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="confirm-dialog-title">Confirmar eliminación</h3>
+        <button type="button" class="btn-icon" id="confirm-close-btn" aria-label="Cerrar confirmación">×</button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-dialog-message" class="confirm-message"></p>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="confirm-cancel-btn">Cancelar</button>
+        <button type="button" class="btn btn-danger" id="confirm-accept-btn">Eliminar</button>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
