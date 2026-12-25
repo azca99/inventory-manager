@@ -1,0 +1,63 @@
+Vamos a desarrollar Inventory Manager, una aplicación web
+de gestión de inventario para una actividad académica de
+desarrollo asistido mediante inteligencia artificial.
+
+El objetivo es desarrollar una aplicación sencilla, funcional
+y mantenible, evitando complejidad técnica innecesaria.
+
+TECNOLOGÍAS
+- Backend: Node.js y Express.
+- Frontend: HTML, CSS y JavaScript vanilla.
+- Base de datos: SQLite.
+- Comunicación: API REST.
+- Control de versiones: Git.
+
+MODELO DE DATOS
+- Productos: identificador, SKU único, nombre, descripción,
+  precio, stock, categoría y proveedor.
+- Categorías: identificador, nombre y descripción.
+- Proveedores: identificador, nombre, email, teléfono y dirección.
+
+Cada producto estará asociado a una categoría y a un proveedor
+mediante relaciones de uno a muchos.
+
+REQUISITOS
+- Operaciones CRUD sobre las tres entidades.
+- Validación de datos y gestión de errores.
+- Integridad referencial y persistencia de datos.
+- Interfaz web sencilla que consuma la API REST.
+- Datos de prueba.
+- Pruebas automatizadas de los endpoints.
+- Revisión básica de seguridad.
+
+FASES DEL PROYECTO
+1. Definición y planificación.
+2. Creación de Skills reutilizables para API REST e interfaces CRUD.
+3. Base de datos y backend.
+4. Frontend e integración.
+5. Pruebas automatizadas y auditoría de seguridad.
+6. Documentación y entrega.
+
+TAREA ACTUAL
+Analiza los requisitos y genera un archivo PLAN.md en la raíz
+del proyecto que incluya:
+
+1. Descripción y objetivos de la aplicación.
+2. Funcionalidades.
+3. Tecnologías seleccionadas y justificación.
+4. Arquitectura y estructura de directorios.
+5. Modelo de datos, relaciones y restricciones.
+6. Diseño de los endpoints REST.
+7. Fases de desarrollo.
+8. Criterios para comprobar el correcto funcionamiento.
+9. Estrategia de pruebas y seguridad.
+
+Prioriza la simplicidad, la reutilización, el uso eficiente
+de recursos y las buenas prácticas.
+
+No incorpores autenticación, Docker, frameworks de frontend
+ni servicios externos.
+
+Por ahora, genera únicamente el documento PLAN.md.
+No implementes código, no instales dependencias y no realices
+commits. Espera a que revise y apruebe la planificación.
