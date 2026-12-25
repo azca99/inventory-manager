@@ -1,0 +1,157 @@
+Lee PLAN.md y utiliza expresamente la Skill ubicada en:
+
+.agents/skills/vanilla-crud-ui/SKILL.md
+
+Ejecuta la fase 4 del proyecto Inventory Manager:
+implementación del frontend e integración con la API REST.
+
+Desarrolla la interfaz dentro del directorio public/,
+siguiendo la arquitectura previamente aprobada.
+
+REQUISITOS FUNCIONALES
+- Gestión CRUD de productos, categorías y proveedores.
+- Búsqueda y filtrado de productos.
+- Indicador visual de stock bajo o agotado.
+- Formularios de creación y edición reutilizables.
+- Confirmación antes de eliminar registros.
+- Validación de formularios.
+- Mensajes de éxito y error.
+- Comunicación con la API REST existente mediante fetch.
+
+DISEÑO
+- Interfaz en español.
+- Estética moderna, profesional y sencilla.
+- Navegación clara entre las tres entidades.
+- Diseño responsive y accesible.
+- HTML, CSS y JavaScript vanilla, sin frameworks
+  ni dependencias externas.
+
+VERIFICACIÓN
+- Arranca la aplicación.
+- Utiliza el navegador para comprobar su funcionamiento.
+- Verifica las operaciones CRUD de las tres entidades.
+- Comprueba filtros, formularios y gestión de errores.
+- Comprueba que no existen errores en la consola.
+- Corrige los problemas detectados y repite las comprobaciones.
+- Conserva los datos de prueba originales.
+
+Genera un informe breve con las comprobaciones ejecutadas,
+sus resultados reales y la forma en que has aplicado la Skill.
+
+No modifiques el backend salvo que detectes un problema
+real de integración. Justifica cualquier modificación.
+No realices commits ni pushes.
+Read vanilla-crud-ui Skill and structure frontend
+Done
+Build HTML structure and responsive CSS
+Done
+Implement API client and UI utilities
+Done
+Implement CRUD views and app coordinator
+Done
+Verify app in live browser and check console
+In progress
+
+He implementado el frontend vanilla en public/ y he arrancado el servidor en http://127.0.0.1:3000. Ahora estoy ejecutando la verificación completa en el navegador (CRUD de las tres entidades, filtros, validaciones, gestión de errores, diseño responsive y auditoría de consola). Te informaré en cuanto finalice.
+
+El frontend en public/ está listo y el servidor local sigue ejecutándose en http://127.0.0.1:3000, pero al intentar conectar con Chrome para realizar la verificación automática en el navegador apareció el siguiente bloqueo:
+
+
+  
+Motivo: Chrome no tiene activo el depurador remoto (DevToolsActivePort no encontrado en C:\Users\Daniel\AppData\Local\Google\Chrome\User Data\DevToolsActivePort).
+
+  
+Cómo continuar
+
+  
+Abre Google Chrome, entra en chrome://inspect/#remote-debugging y activa la opción de depuración remota (Remote debugging).
+
+  
+Avísame en cuanto esté activada y retomaré de inmediato la verificación completa en el navegador (CRUD de las tres entidades, filtros, validaciones, errores, diseño responsive y revisión de la consola) conservando los datos de prueba originales.
+
+  
+
+(Mientras tanto, si lo deseas, ya puedes abrir directamente http://127.0.0.1:3000 en tu navegador para ver la interfaz).
+
+ya está activado
+
+Perfecto, retomo la verificación completa en Chrome sobre http://127.0.0.1:3000. En cuanto termine todas las comprobaciones te muestro el informe detallado.
+
+He corregido tres detalles menores detectados en la auditoría de consola durante la primera pasada en Chrome (escape del guion en el atributo pattern del SKU bajo el modo /v, adición de public/favicon.svg para eliminar el 404 de /favicon.ico y atributos autocomplete en los formularios) y estoy repitiendo la verificación en el navegador para confirmar cero errores en consola.
+
+Se ha completado la Fase 4 (Frontend e integración) en public/ siguiendo PLAN.md y la Skill vanilla-crud-ui/SKILL.md. No se ha modificado el backend (src/), no se han añadido dependencias ni se han realizado commits.
+
+1. Archivos implementados en public/
+
+  
+index.html: estructura HTML5 semántica en español con KPIs de resumen, indicador de estado de la API, navegación por pestañas accesible (role="tablist" / role="tab" / role="tabpanel"), filtros, tablas y diálogos <dialog> reutilizables (formularios de Producto, Categoría, Proveedor y confirmación de borrado).
+
+  
+favicon.svg: icono SVG local (sin peticiones externas ni 404).
+
+  
+styles.css: tokens en :root, contraste WCAG AA, tipografía del sistema, badges visuales de stock (En stock, Stock bajo, Agotado), foco visible (:focus-visible) y adaptación responsive con .table-wrapper (overflow-x: auto).
+
+  
+api.js: cliente REST centralizado sobre fetch (request, ApiError, manejo de 204 No Content, errores JSON { error: { code, message, details } } y errores de red).
+
+  
+ui.js: utilidades reutilizables XSS-safe (el, renderTableState, populateSelect, formatCurrency, createStockBadge, createActionButtons, showAlert, applyFormErrors, setupDialog, confirmDialog).
+
+  
+main.js: coordinación de pestañas (con navegación por teclado ArrowLeft/ArrowRight/Home/End), chequeo de /api/health y sincronización automática de KPIs y catálogos (<select>) tras cualquier mutación.
+
+  
+Vistas CRUD: products.js, categories.js y suppliers.js.
+
+  
+2. Aplicación de la Skill vanilla-crud-ui
+
+  
+Cero frameworks ni scripts/estilos inline: ES Modules nativos y CSS externo, totalmente compatible con la cabecera Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' del backend.
+
+  
+Prevención estricta de XSS: toda la generación dinámica de filas, opciones y alertas usa document.createElement, textContent, value y replaceChildren; cero usos de innerHTML con datos dinámicos.
+
+  
+Formularios y diálogos reutilizables: un único formulario <dialog> por entidad para crear y editar, bloqueo del botón de envío durante la petición y confirmación previa accesible (confirmDialog) antes de cualquier DELETE.
+
+  
+Validación dual y errores accesibles: atributos HTML5 + validación JS en submit + mapeo de error.details del servidor a los <span> de error de cada campo (aria-invalid="true", aria-describedby) y notificaciones con role="status" / role="alert".
+
+  
+Sincronización sin recarga: crear, editar o eliminar categorías o proveedores actualiza al instante los desplegables de filtro y formulario de productos y los indicadores del encabezado.
+
+  
+3. Informe breve de comprobaciones en navegador (Chrome)
+
+Las pruebas se ejecutaron en Google Chrome real contra http://127.0.0.1:3000:
+
+Comprobación	Resultado real	Estado
+Carga inicial, estado API y KPIs	Cabecera API conectada, KPIs 8 productos, 3 stock bajo/agotado, 4 categorías, 4 proveedores; 8 filas con badges En stock (5), Stock bajo (2) y Agotado (1).	OK
+Filtros de productos	Búsqueda "Monitor" → 1 resultado (ELEC-MON-27); filtro por categoría "Electrónica" → 3 resultados; Limpiar restaura los 8 productos.	OK
+Categorías: integridad referencial y CRUD	Borrar "Electrónica" (en uso) devuelve 409 y muestra la alerta "No se puede eliminar el registro porque tiene productos asociados." sin borrarla. Validación de campo vacío, alta (Prueba UI), edición (Prueba UI Editada) y baja tras limpieza verificadas.	OK
+Proveedores: validación y CRUD	Envío vacío muestra errores en Nombre y Correo electrónico. Alta (Proveedor UI), edición (Proveedor UI Editado) y baja tras limpieza verificadas.	OK
+Productos: <select> dinámicos, validaciones, SKU duplicado y CRUD	"Prueba UI Editada" y "Proveedor UI Editado" aparecieron sin recargar. stock = -3 bloqueado en cliente; SKU = ELEC-MON-27 mostró el error 409 "El SKU ya está en uso." sobre el campo SKU. Alta (UI-TEST-01, stock 2 → badge Stock bajo), edición (stock 0 → badge Agotado) y borrado con confirmación verificados.	OK
+Diseño responsive (390×844)	Sin desbordamiento horizontal de página (scrollWidth = 390 === innerWidth), KPIs en 2 columnas, filtros apilados y desplazamiento horizontal contenido dentro de .table-wrapper.	OK
+Conservación de datos originales	Tras eliminar los registros temporales, los contadores y tablas vuelven exactamente a 8 productos, 3 stock bajo/agotado, 4 categorías y 4 proveedores.	OK
+Incidencias detectadas en la primera pasada y corregidas
+
+  
+Expresión regular en atributo pattern del SKU: en Chrome moderno el atributo pattern compila con el flag /v y arrojó error de consola por el guion sin escapar en [A-Za-z0-9._-]. Corrección: escapado como [A-Za-z0-9][A-Za-z0-9._\-]* en public/index.html.
+
+  
+Petición GET /favicon.ico → 404: Corrección: añadido favicon.svg y enlazado en <head>.
+
+  
+Avisos menores de autocomplete en DevTools: Corrección: añadidos atributos autocomplete adecuados en los campos de los formularios.
+
+  
+Resultado tras re-verificación en Chrome (recarga forzada sin caché)
+
+  
+0 mensajes/errores en consola, 0 violaciones CSP, 0 recursos 404 (/favicon.svg devuelve 200 OK) y checkValidity() del campo SKU validado como true sin errores.
+
+  
+
+El servidor sigue activo en http://127.0.0.1:3000 por si deseas revisarlo o capturar pantallas de evidencias antes de pasar a la Fase 5 (Pruebas automatizadas y auditoría de seguridad).

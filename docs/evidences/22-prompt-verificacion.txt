@@ -1,0 +1,58 @@
+Realiza una verificación funcional completa del frontend
+de Inventory Manager siguiendo PLAN.md y la Skill vanilla-crud-ui.
+
+Arranca la aplicación y utiliza el navegador para comprobar
+su funcionamiento real.
+
+COMPROBACIONES
+
+1. INTERFAZ
+- Carga correcta de la aplicación.
+- Navegación entre productos, categorías y proveedores.
+- Visualización de los datos almacenados.
+- Diseño responsive.
+
+2. OPERACIONES CRUD
+- Crear, consultar, editar y eliminar productos.
+- Crear, consultar, editar y eliminar categorías.
+- Crear, consultar, editar y eliminar proveedores.
+- Confirmación antes de eliminar registros.
+- Actualización de tablas sin recargar la página.
+
+3. FUNCIONALIDADES
+- Búsqueda y filtrado de productos.
+- Indicador de stock bajo o agotado.
+- Actualización de los desplegables de categorías y proveedores.
+
+4. VALIDACIÓN Y ERRORES
+- Campos obligatorios vacíos.
+- Stock y precio negativos.
+- SKU duplicado.
+- Intento de borrar categorías o proveedores en uso.
+- Visualización de mensajes de éxito y error.
+
+5. INTEGRACIÓN
+- Comunicación correcta con la API REST.
+- Persistencia de los datos tras recargar la página.
+- Ausencia de errores inesperados en la consola del navegador.
+
+Si detectas algún problema, analiza su causa, corrígelo
+y vuelve a ejecutar las comprobaciones afectadas.
+
+Utiliza registros temporales y conserva los datos originales.
+
+DOCUMENTACIÓN
+
+Genera un informe en:
+docs/evidences/20-frontend-verification.md
+
+Incluye una tabla con las comprobaciones realizadas,
+los resultados esperados, los resultados obtenidos y su estado.
+
+Documenta los errores encontrados, las correcciones realizadas
+y cómo se ha aplicado la Skill vanilla-crud-ui.
+
+No inventes resultados ni des por superadas pruebas
+que no hayas ejecutado realmente.
+
+No realices commits ni pushes.
