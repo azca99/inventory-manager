@@ -1,0 +1,69 @@
+Completa y verifica la fase 3 del proyecto Inventory Manager,
+siguiendo PLAN.md y utilizando expresamente la Skill
+rest-api-express-sqlite.
+
+Si parte de la implementación ya existe, revísala y reutilízala
+en lugar de volver a generarla innecesariamente.
+
+Realiza las siguientes tareas:
+
+1. INICIALIZACIÓN
+- Comprueba que Node.js y npm están disponibles.
+- Verifica la configuración de package.json.
+- Instala las dependencias necesarias.
+
+2. BASE DE DATOS
+- Comprueba la creación de las tres tablas relacionadas.
+- Ejecuta el script de inicialización de datos de prueba.
+- Verifica la integridad referencial.
+- Comprueba que ejecutar el seed nuevamente no genera duplicados.
+
+3. BACKEND
+- Completa los endpoints CRUD de productos, categorías
+  y proveedores si todavía falta alguno.
+- Verifica las validaciones y la gestión de errores.
+- Arranca el servidor y comprueba su funcionamiento en localhost.
+
+4. PRUEBAS FUNCIONALES
+Ejecuta peticiones HTTP reales utilizando las herramientas
+disponibles en el entorno, sin necesidad de Postman.
+
+Comprueba:
+- Endpoint /api/health.
+- Listado y consulta de registros.
+- Creación, modificación y eliminación para las tres entidades.
+- Rechazo de campos obligatorios vacíos.
+- Rechazo de precios y stocks negativos.
+- Rechazo de stock decimal.
+- Rechazo de SKU duplicado.
+- Rechazo de referencias inexistentes.
+- Protección frente al borrado de categorías y proveedores en uso.
+- Persistencia de datos tras reiniciar el servidor.
+- Códigos de estado HTTP correctos.
+
+Utiliza registros de prueba o una base de datos temporal,
+sin eliminar ni alterar los datos originales innecesariamente.
+
+5. CORRECCIÓN DE ERRORES
+Si detectas errores, analiza su causa, corrígelos y vuelve
+a ejecutar las comprobaciones afectadas.
+
+6. RESULTADOS
+Genera un informe en:
+docs/evidences/11-backend-verification.md
+
+Incluye:
+- Comandos y peticiones ejecutadas realmente.
+- Resultados esperados y obtenidos.
+- Comprobaciones superadas y fallidas.
+- Errores encontrados y correcciones realizadas.
+- Cómo se ha utilizado la Skill.
+- Estado final del backend.
+
+No inventes resultados ni des por superadas comprobaciones
+que no hayas ejecutado.
+
+No implementes el frontend todavía.
+Reserva la suite completa de pruebas automatizadas para
+la fase 5.
+No realices commits ni pushes.

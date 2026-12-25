@@ -1,0 +1,221 @@
+Lee el archivo PLAN.md y utiliza expresamente la Skill
+rest-api-express-sqlite, situada en:
+
+.agents/skills/rest-api-express-sqlite/SKILL.md
+
+Vamos a ejecutar la fase 3 del proyecto Inventory Manager:
+implementación de la base de datos y el backend.
+
+Implementa los siguientes elementos siguiendo la arquitectura,
+el modelo de datos y las convenciones previamente aprobadas:
+
+- Inicialización del proyecto Node.js con Express.
+- Configuración de SQLite mediante node:sqlite.
+- Esquema de las tres tablas relacionadas.
+- Restricciones e integridad referencial.
+- Script idempotente para generar datos de prueba.
+- Repositorios, controladores, rutas y validadores.
+- Endpoints CRUD de productos, categorías y proveedores.
+- Endpoint de comprobación /api/health.
+- Gestión centralizada de errores.
+- Medidas básicas de seguridad.
+- Configuración de package.json y .gitignore.
+
+Garantiza que el stock sea un número entero no negativo
+tanto en las validaciones del servidor como en SQLite.
+
+Limita el acceso al servidor a localhost, dado que la
+aplicación no incluye autenticación.
+
+Respeta las instrucciones de la Skill y evita dependencias
+o funcionalidades innecesarias.
+
+Comprueba el arranque del servidor, la carga de datos de
+prueba y el funcionamiento básico de los endpoints.
+
+Al finalizar, resume:
+- Los archivos generados.
+- Cómo has aplicado la Skill.
+- Las comprobaciones ejecutadas y sus resultados.
+- Los posibles problemas detectados.
+
+No implementes todavía el frontend.
+Reserva la batería completa de pruebas automatizadas
+para la fase 5.
+No realices commits ni pushes.
+
+Se ha completado la Fase 3 (base de datos y backend) siguiendo PLAN.md y la Skill rest-api-express-sqlite/SKILL.md, sin implementar aún el frontend, ni la suite de pruebas de la Fase 5, ni commits.
+
+1. Archivos generados
+
+  
+Configuración del proyecto:
+  
+  
+
+  
+package.json ("type": "module", única dependencia express, scripts start, seed y test).
+
+  
+package-lock.json (generado al instalar express).
+
+  
+.gitignore (ignora node_modules/, data/*.sqlite*, .env*, logs).
+
+  
+
+  
+Base de datos (src/db/):
+  
+  
+
+  
+schema.sql: tablas categories, suppliers y products, restricciones UNIQUE COLLATE NOCASE, CHECK(typeof(stock) = 'integer' AND stock >= 0), CHECK(typeof(price) IN ('integer', 'real') AND price >= 0), claves foráneas con ON DELETE RESTRICT ON UPDATE CASCADE e índices explícitos.
+
+  
+database.js: apertura con node:sqlite (DatabaseSync), PRAGMA foreign_keys = ON, WAL + busy_timeout en disco y carga automática del esquema.
+
+  
+seed.js: carga idempotente transaccional (INSERT OR IGNORE) de 4 categorías, 4 proveedores y 8 productos de ejemplo.
+
+  
+
+  
+Middlewares (src/middlewares/):
+  
+  
+
+  
+securityHeaders.js: X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy y Content-Security-Policy.
+
+  
+errorHandler.js: clase AppError, manejador 404 para /api, mapeo de errores JSON (400), tamaño de cuerpo (413) y restricciones SQLite (409 unicidad / borrado con dependencias, 400 referencia inexistente o CHECK), sin exponer stack traces.
+
+  
+
+  
+Validadores (src/validators/):
+  
+  
+
+  
+common.js, categoryValidator.js, supplierValidator.js, productValidator.js.
+
+  
+
+  
+Repositorios, controladores, rutas y servidor:
+  
+  
+
+  
+Repositorios SQL parametrizados: categoryRepository.js, supplierRepository.js, productRepository.js.
+
+  
+Controladores: categoryController.js, supplierController.js, productController.js.
+
+  
+Rutas: index.js (incluye GET /api/health), categoryRoutes.js, supplierRoutes.js, productRoutes.js.
+
+  
+Aplicación y arranque: app.js (createApp(db)) y server.js (vinculación restringida a 127.0.0.1 / localhost / ::1 y cierre limpio en SIGINT/SIGTERM).
+
+  
+
+  
+2. Aplicación de la Skill rest-api-express-sqlite
+
+  
+Separación por capas y fábrica createApp(db): rutas, controladores, validadores y repositorios desacoplados; ningún controlador contiene SQL y app.js no llama a listen(), listo para pruebas en :memory: en la Fase 5.
+
+  
+Contrato REST y sobre JSON: prefijo /api, respuestas { data } / { data, meta: { total } } y errores { error: { code, message, details? } }, con JOIN en productos (category_name, supplier_name) y COUNT(p.id) en categorías/proveedores para evitar consultas N+1.
+
+  
+Validación por lista blanca (allow-list): productValidator.js exige typeof stock === 'number' && Number.isInteger(stock) && stock >= 0, y schema.sql refuerza CHECK(typeof(stock) = 'integer' AND stock >= 0).
+
+  
+SQL parametrizado e integridad referencial: todas las consultas usan sentencias preparadas ? (con ESCAPE '\' en LIKE), PRAGMA foreign_keys = ON y ON DELETE RESTRICT.
+
+  
+Seguridad básica y mínima huella: express como única dependencia (0 vulnerabilidades en npm install), x-powered-by desactivado, límite express.json({ limit: '16kb' }), cabeceras defensivas y restricción explícita del servidor a localhost.
+
+  
+3. Comprobaciones ejecutadas y resultados
+
+  
+Instalación de dependencias (npm install): express instalado correctamente, 0 vulnerabilities.
+
+  
+Idempotencia del seed (npm run seed ejecutado dos veces):
+  
+  
+
+  
+1.ª ejecución: 4 categorías, 4 proveedores y 8 productos insertados en data/inventory.sqlite.
+
+  
+2.ª ejecución: 0 categorías, 0 proveedores y 0 productos insertados (sin duplicados ni errores).
+
+  
+
+  
+Restricción de acceso a localhost (src/server.js):
+  
+  
+
+  
+Con HOST=0.0.0.0: arranque rechazado con error explícito (Acceso restringido a localhost).
+
+  
+Con HOST=127.0.0.1: servidor arrancado correctamente y accesible en http://127.0.0.1:3199.
+
+  
+
+  
+Comprobación de /api/health, cabeceras y lectura real:
+  
+  
+
+  
+GET /api/health → 200 OK (status: "ok", foreign_keys: true).
+
+  
+Cabeceras verificadas: ausencia de X-Powered-By, presencia de X-Content-Type-Options: nosniff, X-Frame-Options: DENY y Content-Security-Policy.
+
+  
+GET /api/products sobre la BD sembrada → 200 OK, total: 8, con category_name y supplier_name.
+
+  
+
+  
+Verificación de restricciones SQLite y operaciones CRUD completas (en :memory:):
+  
+  
+
+  
+Inserción SQL directa en products con stock = -1, 2.5 y 'abc' → rechazada por CHECK constraint failed.
+
+  
+CRUD completo (POST 201, GET 200, PUT 200, DELETE 204) en categorías, proveedores y productos, incluyendo filtros search + category_id.
+
+  
+Validaciones y errores: stock decimal/negativo/cadena (400), FK inexistente (400), JSON malformado (400 INVALID_JSON), payload > 16 KB (413), ruta /api/no-existe (404), duplicado de categoría/SKU (409) y borrado de categoría o proveedor en uso (409).
+
+  
+
+  
+Higiene Git (git status --short): node_modules/ y data/inventory.sqlite* quedan correctamente ignorados.
+
+  
+4. Posibles problemas o matices detectados
+
+  
+Aviso ExperimentalWarning de node:sqlite: Node.js v25.2.1 muestra en stderr el aviso informativo (node) ExperimentalWarning: SQLite is an experimental feature al usar node:sqlite. No afecta al funcionamiento ni a los códigos de salida; es el comportamiento esperado del módulo nativo.
+
+  
+Afinidad de tipos en SQLite con cadenas numéricas: en SQLite (sin STRICT), si alguien insertase directamente por SQL la cadena '10' en una columna INTEGER, SQLite la convierte a entero 10 antes del CHECK (mientras que 'abc', 2.5 y -1 sí son rechazados por el CHECK). A través de la API REST, productValidator.js rechaza también '10' con 400 Bad Request al exigir tipo numérico entero estricto.
+
+  
+
+Quedo a la espera de tu revisión para pasar a la Fase 4 (Frontend e integración) cuando me indiques.
