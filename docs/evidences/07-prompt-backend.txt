@@ -1,0 +1,45 @@
+Lee el archivo PLAN.md y utiliza expresamente la Skill
+rest-api-express-sqlite, situada en:
+
+.agents/skills/rest-api-express-sqlite/SKILL.md
+
+Vamos a ejecutar la fase 3 del proyecto Inventory Manager:
+implementación de la base de datos y el backend.
+
+Implementa los siguientes elementos siguiendo la arquitectura,
+el modelo de datos y las convenciones previamente aprobadas:
+
+- Inicialización del proyecto Node.js con Express.
+- Configuración de SQLite mediante node:sqlite.
+- Esquema de las tres tablas relacionadas.
+- Restricciones e integridad referencial.
+- Script idempotente para generar datos de prueba.
+- Repositorios, controladores, rutas y validadores.
+- Endpoints CRUD de productos, categorías y proveedores.
+- Endpoint de comprobación /api/health.
+- Gestión centralizada de errores.
+- Medidas básicas de seguridad.
+- Configuración de package.json y .gitignore.
+
+Garantiza que el stock sea un número entero no negativo
+tanto en las validaciones del servidor como en SQLite.
+
+Limita el acceso al servidor a localhost, dado que la
+aplicación no incluye autenticación.
+
+Respeta las instrucciones de la Skill y evita dependencias
+o funcionalidades innecesarias.
+
+Comprueba el arranque del servidor, la carga de datos de
+prueba y el funcionamiento básico de los endpoints.
+
+Al finalizar, resume:
+- Los archivos generados.
+- Cómo has aplicado la Skill.
+- Las comprobaciones ejecutadas y sus resultados.
+- Los posibles problemas detectados.
+
+No implementes todavía el frontend.
+Reserva la batería completa de pruebas automatizadas
+para la fase 5.
+No realices commits ni pushes.
