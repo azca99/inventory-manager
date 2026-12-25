@@ -1,0 +1,55 @@
+Lee el archivo PLAN.md del proyecto Inventory Manager.
+
+Vamos a ejecutar exclusivamente la fase 2: creación de
+Skills personalizadas y reutilizables.
+
+Crea las siguientes dos Skills siguiendo el formato oficial
+de Google Antigravity, con sus metadatos YAML de nombre
+y descripción e instrucciones de uso.
+
+SKILL 1: rest-api-express-sqlite
+
+Ruta:
+.agents/skills/rest-api-express-sqlite/SKILL.md
+
+Debe establecer convenciones para:
+- Arquitectura por capas y organización de archivos.
+- Creación de endpoints REST y operaciones CRUD.
+- Métodos HTTP y códigos de estado.
+- Validación de datos y parámetros.
+- Formato de respuestas JSON.
+- Gestión centralizada de errores.
+- Consultas SQL parametrizadas.
+- Integridad referencial.
+- Seguridad básica y mantenibilidad.
+
+SKILL 2: vanilla-crud-ui
+
+Ruta:
+.agents/skills/vanilla-crud-ui/SKILL.md
+
+Debe establecer convenciones para:
+- Creación de interfaces con HTML, CSS y JavaScript vanilla.
+- Tablas y formularios de creación y edición.
+- Comunicación con una API REST mediante fetch.
+- Validación de formularios.
+- Confirmación antes de eliminar registros.
+- Mensajes de éxito y error.
+- Reutilización de funciones y componentes.
+- Diseño responsive y accesibilidad.
+- Prevención de XSS.
+
+Ambas Skills deben ser coherentes con PLAN.md,
+pero suficientemente genéricas como para reutilizarlas
+en otros proyectos con las mismas tecnologías.
+
+Prioriza la simplicidad, la claridad y la eficiencia.
+Evita instrucciones redundantes.
+
+Comprueba que las Skills tienen una estructura válida
+y son reconocibles por Antigravity.
+
+No implementes todavía el backend ni el frontend.
+No instales dependencias ni realices commits.
+Limítate a crear los dos archivos SKILL.md y resume
+su contenido y finalidad.
