@@ -15,9 +15,7 @@ export class AppError extends Error {
  * Responde 404 JSON para cualquier ruta bajo /api no emparejada.
  */
 export function apiNotFoundHandler(req, res, next) {
-  next(
-    new AppError(404, 'NOT_FOUND', `Ruta no encontrada: ${req.method} ${req.originalUrl}`)
-  );
+  next(new AppError(404, 'NOT_FOUND', 'El endpoint solicitado no existe.'));
 }
 
 function mapSqliteConstraintError(err, method) {

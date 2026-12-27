@@ -1,0 +1,57 @@
+Ejecuta la fase 5 del proyecto Inventory Manager siguiendo
+PLAN.md y las Skills existentes.
+
+PRUEBAS AUTOMATIZADAS
+
+Genera una suite de pruebas automatizadas utilizando node:test,
+node:assert/strict y fetch.
+
+Utiliza bases de datos SQLite independientes de la aplicación.
+
+Cubre:
+- Endpoint de salud.
+- Operaciones CRUD de productos, categorías y proveedores.
+- Validación de datos incorrectos.
+- SKU y campos únicos duplicados.
+- Integridad referencial.
+- Recursos inexistentes.
+- Códigos de estado HTTP.
+- Filtros de búsqueda.
+- Gestión de errores.
+
+Ejecuta realmente la suite mediante npm test.
+Analiza los resultados, corrige los errores detectados
+y vuelve a ejecutar las pruebas.
+
+AUDITORÍA DE SEGURIDAD
+
+Revisa los siguientes aspectos:
+- Inyección SQL.
+- Vulnerabilidades XSS.
+- Validación de datos en el servidor.
+- Cabeceras HTTP de seguridad.
+- Integridad referencial.
+- Exposición de información interna en errores.
+- Acceso restringido a localhost.
+- Dependencias mediante npm audit.
+- Ausencia de credenciales y archivos sensibles versionados.
+
+Corrige los problemas reales que detectes sin incorporar
+funcionalidades ni dependencias innecesarias.
+No utilices actualizaciones forzadas de dependencias.
+
+DOCUMENTACIÓN
+
+Genera los siguientes archivos:
+- docs/test-results.md
+- docs/security-review.md
+
+Incluye los comandos ejecutados, los resultados reales,
+los problemas encontrados y las correcciones realizadas.
+
+Conserva también la salida real de npm test como evidencia.
+
+No inventes errores, vulnerabilidades ni resultados.
+Si alguna comprobación no puede realizarse, indícalo.
+
+No realices commits ni pushes.
