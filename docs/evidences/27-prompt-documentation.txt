@@ -1,0 +1,38 @@
+Ejecuta la fase 6 de Inventory Manager: documentación
+y preparación de la entrega final.
+
+Revisa el proyecto completo y genera un README.md
+profesional, claro y sintético que incluya:
+
+- Descripción y funcionalidades.
+- Tecnologías utilizadas.
+- Requisitos previos.
+- Instrucciones de instalación.
+- Inicialización de la base de datos.
+- Ejecución de la aplicación.
+- Modelo de datos y arquitectura.
+- Endpoints de la API REST.
+- Ejecución y resultados de las pruebas automatizadas.
+- Uso de Google Antigravity y las Skills desarrolladas.
+- Medidas de seguridad y sostenibilidad.
+- Enlaces a la planificación, informes y evidencias.
+- Una captura existente de la interfaz web.
+
+Comprueba que el repositorio contiene todos los entregables:
+
+1. Código fuente completo.
+2. Scripts de creación de la base de datos.
+3. README.md.
+4. PLAN.md.
+5. Skills personalizadas.
+6. Pruebas automatizadas.
+7. Evidencias de las interacciones con Antigravity y
+   resultados reales de las pruebas.
+
+Verifica que las instrucciones permiten reproducir
+el proyecto desde una instalación limpia, sin modificar
+los datos originales.
+
+No inventes información ni resultados.
+No añadas funcionalidades.
+No realices commits ni pushes.
