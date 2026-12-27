@@ -1,0 +1,75 @@
+
+> inventory-manager@1.0.0 test
+> node --test tests/*.test.js
+
+(node:31376) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ API REST — Categorías (/api/categories)
+  ✔ GET /api/categories lista las categorías con product_count y total (167.3128ms)
+  ✔ GET /api/categories?search= filtra por nombre o descripción (45.7083ms)
+  ✔ GET /api/categories/:id devuelve el detalle y rechaza IDs inválidos o inexistentes (37.3085ms)
+  ✔ CRUD completo: POST (201) -> PUT (200) -> DELETE (204) -> GET (404) (95.4268ms)
+  ✔ rechaza nombres vacíos, tipos inválidos y cuerpos no objeto con 400 (25.8171ms)
+  ✔ rechaza nombres duplicados (insensible a mayúsculas) en POST y PUT con 409 (22.8485ms)
+  ✔ impide eliminar una categoría con productos asociados (409 integridad referencial) (17.9449ms)
+✔ API REST — Categorías (/api/categories) (415.906ms)
+(node:13948) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ Sistema y endpoint /api/health
+  ✔ GET /api/health devuelve 200 con estado ok y foreign_keys activas (108.2448ms)
+  ✔ GET /api/ruta-desconocida devuelve 404 JSON uniforme (21.3572ms)
+  ✔ GET / sirve la interfaz HTML estática (19.0312ms)
+✔ Sistema y endpoint /api/health (215.4846ms)
+(node:15116) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ API REST — Productos (/api/products)
+  ✔ GET /api/products devuelve productos enriquecidos con categoría y proveedor (181.0716ms)
+  ✔ GET /api/products soporta filtros combinados (search, category_id, supplier_id) y valida query params (69.4245ms)
+  ✔ GET /api/products/:id gestiona recurso existente, ID inválido (400) e inexistente (404) (29.9703ms)
+  ✔ CRUD completo: POST (201) -> PUT (200) -> DELETE (204) -> GET (404) e ignora campos no permitidos (82.2619ms)
+  ✔ valida campos obligatorios, precio negativo, stock negativo/decimal/cadena y SKU inválido con 400 (36.0873ms)
+  ✔ rechaza SKU duplicado (insensible a mayúsculas) en POST y PUT con 409 (20.8712ms)
+  ✔ rechaza claves foráneas inexistentes (category_id y supplier_id) con 400 (18.3782ms)
+  ✔ SQLite rechaza directamente stock negativo, decimal o texto no numérico mediante CHECK (7.9085ms)
+✔ API REST — Productos (/api/products) (449.1694ms)
+(node:24152) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ Seguridad básica y gestión de errores
+  ✔ incluye cabeceras HTTP defensivas y oculta X-Powered-By (197.4275ms)
+  ✔ rechaza JSON malformado (400 INVALID_JSON) y cuerpos mayores a 16 KB (413 PAYLOAD_TOO_LARGE) (101.2198ms)
+  ✔ resiste cadenas de inyección SQL en búsquedas y campos de texto sin alterar tablas (30.801ms)
+  ✔ escapa comodines LIKE (% y _) para evitar coincidencias arbitrarias en búsquedas (19.0432ms)
+[Error interno] Error: database is not open
+    at Object.findAll (file:///E:/grado%20superior%20programacion/segundo/SOSTENIBILIDAD/inventory-manager/inventory-manager/src/repositories/productRepository.js:76:17)
+    at list (file:///E:/grado%20superior%20programacion/segundo/SOSTENIBILIDAD/inventory-manager/inventory-manager/src/controllers/productController.js:23:44)
+    at Layer.handleRequest (E:\grado superior programacion\segundo\SOSTENIBILIDAD\inventory-manager\inventory-manager\node_modules\router\lib\layer.js:169:33)
+    at next (E:\grado superior programacion\segundo\SOSTENIBILIDAD\inventory-manager\inventory-manager\node_modules\router\lib\route.js:163:13)
+    at Route.dispatch (E:\grado superior programacion\segundo\SOSTENIBILIDAD\inventory-manager\inventory-manager\node_modules\router\lib\route.js:123:3)
+    at handle (E:\grado superior programacion\segundo\SOSTENIBILIDAD\inventory-manager\inventory-manager\node_modules\router\index.js:449:11)
+    at Layer.handleRequest (E:\grado superior programacion\segundo\SOSTENIBILIDAD\inventory-manager\inventory-manager\node_modules\router\lib\layer.js:169:33)
+    at E:\grado superior programacion\segundo\SOSTENIBILIDAD\inventory-manager\inventory-manager\node_modules\router\index.js:309:15
+    at processParams (E:\grado superior programacion\segundo\SOSTENIBILIDAD\inventory-manager\inventory-manager\node_modules\router\index.js:619:12)
+    at next (E:\grado superior programacion\segundo\SOSTENIBILIDAD\inventory-manager\inventory-manager\node_modules\router\index.js:305:5) {
+  code: 'ERR_INVALID_STATE'
+}
+  ✔ no filtra rutas de usuario no saneadas ni stack traces en errores 404 y 500 (21.1526ms)
+  ✔ restringe el arranque del servidor a localhost rechazando HOST=0.0.0.0 (683.2829ms)
+✔ Seguridad básica y gestión de errores (1057.0263ms)
+(node:5684) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+▶ API REST — Proveedores (/api/suppliers)
+  ✔ GET /api/suppliers lista los proveedores con product_count y soporta ?search= (211.8684ms)
+  ✔ GET /api/suppliers/:id devuelve detalle y gestiona ID inválido (400) e inexistente (404) (44.8624ms)
+  ✔ CRUD completo: POST (201) -> PUT (200) -> DELETE (204) -> GET (404) (79.7052ms)
+  ✔ valida campos obligatorios, formato de email y teléfono con 400 (27.2064ms)
+  ✔ rechaza emails duplicados (insensible a mayúsculas) en POST y PUT con 409 (21.0701ms)
+  ✔ impide eliminar un proveedor con productos asociados (409 integridad referencial) (18.566ms)
+✔ API REST — Proveedores (/api/suppliers) (406.5792ms)
+ℹ tests 30
+ℹ suites 5
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1956.1838

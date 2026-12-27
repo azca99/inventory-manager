@@ -9,6 +9,11 @@ export function createApiRouter(db) {
   const healthCheckStmt = db.prepare('SELECT 1 AS ok');
   const foreignKeysStmt = db.prepare('PRAGMA foreign_keys');
 
+  router.use((req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  });
+
   router.get('/health', (req, res, next) => {
     try {
       const check = healthCheckStmt.get();
